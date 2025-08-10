@@ -25,7 +25,7 @@ tasks_collection = db.tasks
 
 @app.route('/')
 def index():
-    """Main page, displays all current tasks from MongoDB."""
+    """Main-page, displays all current tasks from MongoDB."""
     # Fetch all tasks and sort them by their creation time in descending order
     all_tasks = list(tasks_collection.find().sort("_id", -1))
     return render_template('index.html', tasks=all_tasks)
@@ -56,7 +56,6 @@ def update(task_id):
                 {'$set': {'completed': new_status}}
             )
     except Exception as e:
-        # Log error or handle it gracefully
         print(f"Error updating task {task_id}: {e}")
     return redirect(url_for('index'))
 
@@ -66,12 +65,8 @@ def delete(task_id):
     try:
         tasks_collection.delete_one({'_id': ObjectId(task_id)})
     except Exception as e:
-        # Log error or handle it gracefully
         print(f"Error deleting task {task_id}: {e}")
     return redirect(url_for('index'))
 
-# --- Main Execution ---
 if __name__ == '__main__':
-    # Runs the Flask development server.
-    # Debug mode will be on, which provides helpful error pages and auto-reloads the server on code changes.
     app.run(debug=True)

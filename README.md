@@ -1,6 +1,6 @@
 # Todo App
 
-A clean, minimal todo list application built with Flask and MongoDB, inspired by Google Tasks.
+A clean, minimal todo list application built with Flask and MongoDB.
 
 ## Features
 
